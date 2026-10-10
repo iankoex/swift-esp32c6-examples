@@ -1,54 +1,29 @@
 // swift-tools-version: 6.1
-// The swift-tools-version declares the minimum version of Swift required to build this package.
+// ESP32-C6 firmware app built with the swift-esp SDK bundle.
+//
+// Build:  . ~/esp/esp-idf/export.sh && idf.py build flash monitor
+// The IDF CMake glue below cross-compiles this package with
+// `swift build --swift-sdk esp32c6.swift-sdk`.
 
 import PackageDescription
 
 let package = Package(
     name: "App",
-    platforms: [
-        .macOS(.v14)
-    ],
+    platforms: [.macOS(.v14)],
     products: [
-        .library(
-            name: "App",
-            type: .static,
-            targets: ["App"])
-    ],
-    traits: [
-        "Default",
-        "Embedded",
-        .default(enabledTraits: ["Default"]),
+        .library(name: "App", type: .static, targets: ["App"])
     ],
     dependencies: [
-        // .package(url: "https://github.com/CmST0us/U8g2Kit", branch: "main", traits: ["Embedded"]),
+        // Local checkout while swift-esp is private; switch to a URL
+        // dependency once it is released.
+        .package(path: "../../../swift-esp"),
     ],
     targets: [
         .target(
             name: "App",
             dependencies: [
-                "Support",
-                "Logging",
-                // .product(name: "U8g2Kit", package: "U8g2Kit"),
-                // .product(name: "CU8g2", package: "U8g2Kit"),
-            ],
-            swiftSettings: [
-                .swiftLanguageMode(.v6),
-                .enableExperimentalFeature("Embedded", .when(traits: ["Embedded"])),
-            ]
-        ),
-        .target(
-            name: "Logging",
-            dependencies: ["Support"],
-            swiftSettings: [
-                .swiftLanguageMode(.v6),
-                .enableExperimentalFeature("Embedded", .when(traits: ["Embedded"])),
-            ]
-        ),
-        .target(
-            name: "Support",
-            swiftSettings: [
-                .swiftLanguageMode(.v6),
-                .enableExperimentalFeature("Embedded", .when(traits: ["Embedded"])),
+                .product(name: "ESPCore", package: "swift-esp"),
+                .product(name: "CESPIDF", package: "swift-esp"),
             ]
         ),
     ]
