@@ -23,6 +23,7 @@ let package = Package(
             name: "App",
             dependencies: [
                 .product(name: "ESPCore", package: "swift-esp"),
+                .product(name: "ESPBindings", package: "swift-esp"),
                 .product(name: "CESPIDF", package: "swift-esp"),
             ]
         ),
