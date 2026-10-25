@@ -6,4 +6,5 @@ dependencies.lock
 diagram.json
 .DS_Store
 managed_components*
-sdkconfig*
+sdkconfig
+sdkconfig.old
